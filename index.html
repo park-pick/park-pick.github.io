@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전국 무료주차·차박 지도 — 무료 주차장 13,549곳 · 노지차박 121곳</title>
-<meta name="description" content="전국 무료·혼합 주차장 13,549곳과 노지·차박 명소 121곳을 시·도 버튼으로 바로 찾기. 시군구·필터·주말무료, 네이버지도·카카오맵 바로가기.">
+<meta name="description" content="전국 무료·혼합 주차장 13,549곳과 노지·차박 명소 121곳을 9개 도 단위 버튼으로 바로 찾기. 시·도·시군구 드릴다운, 필터·주말무료, 네이버지도·카카오맵 바로가기.">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EP%3C/text%3E%3C/svg%3E">
 <style>
@@ -71,33 +71,46 @@ main{padding-top:12px}
 .box-h b{font-size:13.5px; font-weight:800; letter-spacing:-.02em}
 .box-h span{margin-left:auto; font-size:11.5px; color:var(--mute); font-weight:600}
 
-/* ── 시·도 버튼 그리드 ──────────────────── */
+/* ── 전체 1줄 바 ────────────────────────── */
+.allbar{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+.allbtn{
+  flex:0 0 auto; display:inline-flex; align-items:baseline; gap:3px;
+  border:1px solid var(--accent-line); background:#f7fbfa; color:var(--accent-ink);
+  border-radius:999px; padding:4px 11px; font-size:11px; font-weight:800; cursor:pointer;
+  font-variant-numeric:tabular-nums; white-space:nowrap; transition:.12s
+}
+.allbtn b{font-size:12.5px; font-weight:800}
+.allbtn .u{font-size:10.5px; font-weight:700; opacity:.7}
+.allbtn[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 3px 10px rgba(15,118,110,.2)}
+html[data-tab="spots"] .allbtn[aria-pressed="true"]{box-shadow:0 3px 10px rgba(217,119,6,.24)}
+.allbtn[aria-pressed="true"] .u{opacity:.9}
+.allhint{margin-left:auto; font-size:10.5px; font-weight:600; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* ── 도 단위 3×3 버튼 ───────────────────── */
 .sido-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
 .sido-btn{
-  min-width:0; min-height:49px; border:1px solid var(--line); border-radius:12px; background:#fafbfc;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
-  padding:6px 2px; cursor:pointer; transition:background .12s, border-color .12s, color .12s, transform .08s;
+  min-width:0; min-height:42px; border:1px solid var(--line); border-radius:11px; background:#fafbfc;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  padding:5px 2px; cursor:pointer; transition:background .12s, border-color .12s, color .12s, transform .08s;
   font-variant-numeric:tabular-nums;
 }
 .sido-btn:active{transform:scale(.97)}
-.sido-btn b{font-size:13.5px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; line-height:1.25}
-.sido-btn span{font-size:11px; font-weight:700; color:var(--mute); line-height:1.25}
+.sido-btn b{font-size:clamp(11px,3.2vw,12.5px); font-weight:800; letter-spacing:-.04em; white-space:nowrap; line-height:1.2; max-width:100%}
+.sido-btn span{font-size:10.5px; font-weight:700; color:var(--mute); line-height:1.2}
 .sido-btn[aria-pressed="true"]{
   background:var(--accent); border-color:var(--accent); color:#fff;
   box-shadow:0 4px 12px rgba(15,118,110,.22)
 }
 html[data-tab="spots"] .sido-btn[aria-pressed="true"]{box-shadow:0 4px 12px rgba(217,119,6,.25)}
 .sido-btn[aria-pressed="true"] span{color:rgba(255,255,255,.85)}
-/* 전체 버튼은 자리 한 칸을 그대로 쓰고 색으로만 구분한다(빈 칸 없이 3·6·9열이 딱 떨어짐) */
-.sido-btn[data-sido="전국"]{background:#fafbfc; border-color:var(--accent-line)}
-.sido-btn[data-sido="전국"] b{color:var(--accent-ink)}
-.sido-btn[data-sido="전국"] span{color:var(--accent-ink); opacity:.72}
-.sido-btn[data-sido="전국"][aria-pressed="true"]{background:var(--accent); border-color:var(--accent); box-shadow:0 4px 12px rgba(15,118,110,.22)}
-.sido-btn[data-sido="전국"][aria-pressed="true"] b,
-.sido-btn[data-sido="전국"][aria-pressed="true"] span{color:#fff; opacity:1}
 
-/* ── 시군구 칩 ──────────────────────────── */
-.sgg{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+/* ── 시·도 / 시군구 칩 줄 ───────────────── */
+.sggbox{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); display:flex; flex-direction:column; gap:7px}
+.crow{display:flex; align-items:center; gap:8px; min-width:0}
+.clab{flex:0 0 auto; font-size:10.5px; font-weight:800; color:var(--mute); letter-spacing:-.02em; white-space:nowrap}
+.crow .chips{flex:1; min-width:0}
+.crow .chip{padding:5.5px 9px; font-size:12px}
+.crow .chip b{font-size:10.5px}
 
 /* ── 검색·필터 ──────────────────────────── */
 .search{
@@ -217,19 +230,22 @@ footer .src{background:#f9fafb; border:1px solid var(--line); border-radius:12px
 footer a{color:var(--brand); font-weight:700; text-decoration:underline; text-underline-offset:2px}
 
 /* ── 넓은 화면 ──────────────────────────── */
-@media (min-width:560px){
-  .sido-grid{grid-template-columns:repeat(6,1fr)}
-}
 @media (min-width:900px){
   .head-in{padding:14px 24px 10px}
   .tabs{padding:0 24px 10px; max-width:620px}
   main{padding-top:16px}
   .box{margin:0 24px 12px; padding:14px}
-  .sido-grid{grid-template-columns:repeat(9,1fr); gap:8px}
+  .sido-grid{gap:8px}
+  .sido-btn{flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; min-height:48px; padding:0 15px}
+  .sido-btn b{font-size:15px}
+  .sido-btn span{font-size:12px; margin-left:auto}
+  .allbtn{padding:5px 14px; font-size:12px}
+  .allbtn b{font-size:14px}
+  .allhint{font-size:11.5px}
   .listhead{padding:6px 26px 10px}
   .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; padding:0 24px 20px; align-items:start}
   .card{cursor:pointer}
-  .sgg{flex-wrap:wrap; overflow:visible}
+  .crow .chips{flex-wrap:wrap; overflow:visible}
   .mapwrap{margin:0 24px 12px}
   #map{height:58vh; min-height:420px}
   .more{margin:0 24px 24px; width:calc(100% - 48px)}
@@ -272,11 +288,17 @@ footer a{color:var(--brand); font-weight:700; text-decoration:underline; text-un
 
 <main class="wrap">
 
-  <!-- 시·도 버튼 (무료주차장 / 노지·차박 공통) -->
+  <!-- 전체 1줄 + 도 단위 3×3 버튼 (무료주차장 / 노지·차박 공통) -->
   <section class="box" id="selBox">
-    <div class="box-h"><b>시·도</b><span id="selHint">버튼을 누르면 바로 열립니다</span></div>
+    <div class="allbar">
+      <button class="allbtn" id="btnAll" aria-pressed="true">전체 <b id="allN">13,549</b><span class="u">곳</span></button>
+      <span class="allhint" id="selHint">도 버튼을 누르면 바로 열립니다</span>
+    </div>
     <div class="sido-grid" id="sidoGrid"></div>
-    <div class="chips sgg" id="sggChips" hidden></div>
+    <div class="sggbox" id="sggBox" hidden>
+      <div class="crow" id="sidoRow" hidden><span class="clab">시·도</span><div class="chips" id="sidoChips"></div></div>
+      <div class="crow" id="sggRow" hidden><span class="clab">시·군·구</span><div class="chips" id="sggChips"></div></div>
+    </div>
   </section>
 
   <!-- 검색·필터 -->
@@ -363,6 +385,20 @@ footer a{color:var(--brand); font-weight:700; text-decoration:underline; text-un
    ══════════════════════════════════════════════════════════ */
 const SIDO_ALL = '전국';
 const SIDO_ORDER = ['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+/* 첫 화면은 시·도 17개 대신 9개 도 단위(3×3)로 묶는다. 순서가 그리드 3×3 읽기 순서다. */
+const DO_GROUPS = [
+  {id:'sudogwon',  label:'서울·경기·인천',  sidos:['서울','경기','인천']},
+  {id:'gangwon',   label:'강원',            sidos:['강원']},
+  {id:'chungbuk',  label:'충북',            sidos:['충북']},
+  {id:'chungnam',  label:'충남·대전·세종',  sidos:['충남','대전','세종']},
+  {id:'jeonbuk',   label:'전북',            sidos:['전북']},
+  {id:'jeonnam',   label:'전남·광주',       sidos:['전남','광주']},
+  {id:'gyeongbuk', label:'경북·대구',       sidos:['경북','대구']},
+  {id:'gyeongnam', label:'경남·부산·울산',  sidos:['경남','부산','울산']},
+  {id:'jeju',      label:'제주',            sidos:['제주']},
+];
+const DO_BY_ID = Object.fromEntries(DO_GROUPS.map(g => [g.id, g]));
+const DO_BY_SIDO = (() => { const m = {}; for(const g of DO_GROUPS) for(const s of g.sidos) m[s] = g.id; return m; })();
 const TYPE_NAME = ['노외','노상','부설','기타'];
 const SIDO_CENTER = {
   '서울':[37.566,126.978],'부산':[35.179,129.075],'대구':[35.87,128.6],'인천':[37.456,126.705],
@@ -377,8 +413,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 const state = {
   tab: 'parking',
-  sido: SIDO_ALL, sgg: '', q: '', filters: new Set(), sort: 'cap',
-  spotSido: SIDO_ALL, spotSgg: '', spotQ: '', spotFilters: new Set(),
+  doKey: SIDO_ALL, sido: '', sgg: '', q: '', filters: new Set(), sort: 'cap',
+  spotDoKey: SIDO_ALL, spotSido: '', spotSgg: '', spotQ: '', spotFilters: new Set(),
   index: [], total: 0, spots: [],
   lotsBySido: {}, loaded: new Set(), loading: new Map(),
   near: null, mapOpen: false, shopCat: '전체',
@@ -464,7 +500,7 @@ function kickAll(force){
         const s = queue.shift();
         try{ await loadProvince(s); }catch(e){ /* 한 곳이 실패해도 나머지는 계속 */ }
         allDone++;
-        if(state.tab === 'parking' && state.sido === SIDO_ALL){
+        if(state.tab === 'parking' && state.doKey === SIDO_ALL && !state.sido){
           $('#loadState').textContent = `불러오는 중 ${Math.min(allDone, total)}/${total}`;
           scheduleParkApply();
         }
@@ -473,7 +509,7 @@ function kickAll(force){
     await Promise.all([worker(), worker(), worker()]);
     $('#loadState').textContent = '';
     allJob = { done:true };
-    if(state.tab === 'parking' && state.sido === SIDO_ALL) applyParking(false);
+    if(state.tab === 'parking' && state.doKey === SIDO_ALL && !state.sido) applyParking(false);
   })();
   return allJob;
 }
@@ -483,69 +519,118 @@ function scheduleParkApply(){
   parkT = setTimeout(()=>{ parkT = null; if(state.tab==='parking') applyParking(false); }, 120);
 }
 
-/* ── 시·도 버튼 그리드 ────────────────────────────────── */
-function sidoItems(){
+/* ── 도 단위 3×3 버튼 ──────────────────────────────────── */
+function countMap(){
+  const m = {};
   if(state.tab === 'spots'){
-    const m = new Map();
-    for(const s of state.spots) m.set(s.sido, (m.get(s.sido) || 0) + 1);
-    const list = SIDO_ORDER.filter(s => m.has(s)).map(s => ({ sido:s, n:m.get(s) }));
-    return [{ sido:SIDO_ALL, n: state.spots.length }].concat(list);
+    for(const s of state.spots) m[s.sido] = (m[s.sido] || 0) + 1;
+  }else{
+    for(const x of state.index) m[x.sido] = x.n;
   }
-  const list = state.index.map(x => ({ sido:x.sido, n:x.n }))
-    .sort((a, b) => SIDO_ORDER.indexOf(a.sido) - SIDO_ORDER.indexOf(b.sido));
-  return [{ sido:SIDO_ALL, n: state.total }].concat(list);
+  return m;
+}
+function grandTotal(){
+  return state.tab === 'spots' ? state.spots.length : state.total;
 }
 function renderSidoGrid(){
-  const cur = state.tab === 'spots' ? state.spotSido : state.sido;
-  const items = sidoItems();
-  $('#sidoGrid').innerHTML = items.map(it => `
-    <button class="sido-btn" data-sido="${esc(it.sido)}" aria-pressed="${it.sido === cur}">
-      <b>${it.sido === SIDO_ALL ? '전체' : esc(it.sido)}</b><span>${fmtN(it.n)}</span>
-    </button>`).join('');
+  const cur = state.tab === 'spots' ? state.spotDoKey : state.doKey;
+  const m = countMap();
+  $('#sidoGrid').innerHTML = DO_GROUPS.map(g => {
+    const n = g.sidos.reduce((a, s) => a + (m[s] || 0), 0);
+    return `
+    <button class="sido-btn" data-do="${g.id}" aria-pressed="${g.id === cur}">
+      <b>${esc(g.label)}</b><span>${fmtN(n)}</span>
+    </button>`;
+  }).join('');
+  $('#btnAll').setAttribute('aria-pressed', cur === SIDO_ALL);
+  $('#allN').textContent = fmtN(grandTotal());
   $('#selHint').textContent = state.tab === 'spots'
-    ? '버튼을 누르면 노지·차박 목록이 열립니다'
-    : '버튼을 누르면 바로 열립니다';
+    ? '도 버튼을 누르면 노지·차박 열림'
+    : '도 버튼을 누르면 바로 열립니다';
 }
 function markSido(){
-  const cur = state.tab === 'spots' ? state.spotSido : state.sido;
-  document.querySelectorAll('#sidoGrid .sido-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.sido === cur));
+  const cur = state.tab === 'spots' ? state.spotDoKey : state.doKey;
+  document.querySelectorAll('#sidoGrid .sido-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.do === cur));
+  $('#btnAll').setAttribute('aria-pressed', cur === SIDO_ALL);
 }
 
-/* ── 시·군·구 칩 ──────────────────────────────────────── */
-function renderSgg(){
-  const box = $('#sggChips');
-  if(state.tab === 'parking'){
-    if(state.sido === SIDO_ALL){ box.hidden = true; box.innerHTML = ''; return; }
-    const meta = state.index.find(x => x.sido === state.sido);
-    const items = (meta && meta.sgg) || [];
-    box.hidden = false;
-    box.innerHTML = [
-      `<button class="chip" data-sgg="" aria-pressed="${state.sgg === ''}">전체 <b>${fmtN(meta ? meta.n : 0)}</b></button>`
-    ].concat(items.map(([n, c]) =>
-      `<button class="chip" data-sgg="${esc(n)}" aria-pressed="${state.sgg === n}">${esc(n)} <b>${fmtN(c)}</b></button>`
-    )).join('');
+/* ── 시·도 / 시·군·구 칩 ──────────────────────────────── */
+function renderChips(){
+  const spot = state.tab === 'spots';
+  const key = spot ? state.spotDoKey : state.doKey;
+  const cur = spot ? state.spotSido : state.sido;
+  const sggSel = spot ? state.spotSgg : state.sgg;
+  const box = $('#sggBox'), sidoRow = $('#sidoRow'), sggRow = $('#sggRow');
+  const sidoChips = $('#sidoChips'), sggChips = $('#sggChips');
+
+  if(key === SIDO_ALL){
+    box.hidden = true; sidoRow.hidden = true; sggRow.hidden = true;
+    sidoChips.innerHTML = ''; sggChips.innerHTML = '';
     return;
   }
-  if(state.spotSido === SIDO_ALL){ box.hidden = true; box.innerHTML = ''; return; }
-  const counts = new Map();
-  for(const s of state.spots) if(s.sido === state.spotSido) counts.set(s.sgg, (counts.get(s.sgg) || 0) + 1);
-  const total = [...counts.values()].reduce((a, b) => a + b, 0);
+  const g = DO_BY_ID[key];
+  const m = countMap();
+  const groupTotal = g.sidos.reduce((a, s) => a + (m[s] || 0), 0);
   box.hidden = false;
-  box.innerHTML = [
-    `<button class="chip" data-sgg="" aria-pressed="${state.spotSgg === ''}">전체 <b>${fmtN(total)}</b></button>`
-  ].concat([...counts].sort((a, b) => b[1] - a[1]).map(([n, c]) =>
-    `<button class="chip" data-sgg="${esc(n)}" aria-pressed="${state.spotSgg === n}">${esc(n)} <b>${fmtN(c)}</b></button>`
+
+  /* 시·도가 여러 개 묶인 도는 먼저 시·도 선택 칩을 보여 준다 */
+  if(g.sidos.length > 1){
+    sidoRow.hidden = false;
+    sidoChips.innerHTML = [
+      `<button class="chip" data-sido-pick="" aria-pressed="${cur === ''}">전체 <b>${fmtN(groupTotal)}</b></button>`
+    ].concat(g.sidos.map(s =>
+      `<button class="chip" data-sido-pick="${esc(s)}" aria-pressed="${cur === s}">${esc(s)} <b>${fmtN(m[s] || 0)}</b></button>`
+    )).join('');
+  }else{
+    sidoRow.hidden = true;
+    sidoChips.innerHTML = '';
+  }
+
+  if(!cur){ sggRow.hidden = true; sggChips.innerHTML = ''; return; }
+
+  let items, total;
+  if(!spot){
+    const meta = state.index.find(x => x.sido === cur);
+    items = (meta && meta.sgg) || [];
+    total = meta ? meta.n : 0;
+  }else{
+    const c = new Map();
+    for(const s of state.spots) if(s.sido === cur) c.set(s.sgg, (c.get(s.sgg) || 0) + 1);
+    items = [...c].sort((a, b) => b[1] - a[1]);
+    total = [...c.values()].reduce((a, b) => a + b, 0);
+  }
+  sggRow.hidden = false;
+  sggChips.innerHTML = [
+    `<button class="chip" data-sgg="" aria-pressed="${sggSel === ''}">전체 <b>${fmtN(total)}</b></button>`
+  ].concat(items.map(([n, c]) =>
+    `<button class="chip" data-sgg="${esc(n)}" aria-pressed="${sggSel === n}">${esc(n)} <b>${fmtN(c)}</b></button>`
   )).join('');
 }
 
 /* ── 주차장 목록 ──────────────────────────────────────── */
-function lotsForSido(){
-  if(state.sido === SIDO_ALL){
-    let out = [];
-    for(const s in state.lotsBySido) out = out.concat(state.lotsBySido[s]);
-    return out;
+function parkScope(){
+  if(state.doKey === SIDO_ALL) return SIDO_ORDER;
+  const g = DO_BY_ID[state.doKey];
+  if(!g) return [];
+  return state.sido ? [state.sido] : g.sidos;
+}
+function lotsInScope(){
+  let out = [];
+  for(const s of parkScope()){
+    const arr = state.lotsBySido[s];
+    if(arr) out = out.concat(arr);
   }
-  return state.lotsBySido[state.sido] || [];
+  return out;
+}
+function listTitle(){
+  const spot = state.tab === 'spots';
+  const key = spot ? state.spotDoKey : state.doKey;
+  const sido = spot ? state.spotSido : state.sido;
+  const sgg = spot ? state.spotSgg : state.sgg;
+  const base = spot ? '노지·차박' : '주차장';
+  if(key === SIDO_ALL) return '전국 ' + base;
+  const head = sido || DO_BY_ID[key].label;
+  return (sgg ? head + ' ' + sgg : head) + ' ' + base;
 }
 function matchLot(x){
   const f = state.filters;
@@ -574,14 +659,12 @@ function sortLots(list){
 function applyParking(reset){
   if(state.tab !== 'parking') return;
   if(reset) parkLimit = 60;
-  const wait = state.sido !== SIDO_ALL && !state.loaded.has(state.sido);
-  const list = wait ? [] : sortLots(lotsForSido().filter(matchLot));
+  const wait = state.doKey !== SIDO_ALL && parkScope().some(s => !state.loaded.has(s));
+  const list = wait ? [] : sortLots(lotsInScope().filter(matchLot));
   state._list = list;
-  $('#listTitle').textContent = state.sido === SIDO_ALL
-    ? '전국 주차장'
-    : state.sido + (state.sgg ? ' ' + state.sgg : '') + ' 주차장';
+  $('#listTitle').textContent = listTitle();
   $('#cntList').textContent = wait ? '불러오는 중…'
-    : fmtN(state.sido === SIDO_ALL && !state.loaded.size ? state.total : list.length) + '곳';
+    : fmtN(state.doKey === SIDO_ALL && !state.loaded.size ? state.total : list.length) + '곳';
   renderParkingCards(wait);
   if(state.mapOpen) drawMap(true);
 }
@@ -613,7 +696,7 @@ function renderParkingCards(wait){
         <button class="btn" data-act="copy" data-addr="${esc(x.addr)}">주소복사</button>
       </div>
     </article>`;
-  }).join('') : `<div class="empty">${state.sido===SIDO_ALL && state.loaded.size ? '조건에 맞는 주차장이 없습니다.<br>필터를 줄이거나 다른 시·도를 선택해 보세요.' : '시·도 버튼을 누르면 목록이 바로 열립니다.'}</div>`;
+  }).join('') : `<div class="empty">${state.doKey===SIDO_ALL && state.loaded.size ? '조건에 맞는 주차장이 없습니다.<br>필터를 줄이거나 다른 지역을 선택해 보세요.' : '지역 버튼을 누르면 목록이 바로 열립니다.'}</div>`;
   updateMore(list.length, parkLimit);
 }
 
@@ -636,14 +719,20 @@ function matchSpot(s){
   }
   return true;
 }
+function spotScope(){
+  if(state.spotDoKey === SIDO_ALL) return SIDO_ORDER;
+  const g = DO_BY_ID[state.spotDoKey];
+  if(!g) return [];
+  return state.spotSido ? [state.spotSido] : g.sidos;
+}
 function applySpots(reset){
   if(reset) spotLimit = 60;
-  const list = state.spots.filter(s => (state.spotSido === SIDO_ALL || s.sido === state.spotSido) && matchSpot(s));
-  list.sort((a, b) => b.hot - a.hot || a.sido.localeCompare(b.sido, 'ko'));
+  const scope = new Set(spotScope());
+  const list = state.spots.filter(s => scope.has(s.sido) && matchSpot(s));
+  if(state.near) list.sort((a, b) => dist(state.near.lat, state.near.lng, a.lat, a.lng) - dist(state.near.lat, state.near.lng, b.lat, b.lng));
+  else list.sort((a, b) => b.hot - a.hot || a.sido.localeCompare(b.sido, 'ko'));
   state._list = list;
-  $('#listTitle').textContent = state.spotSido === SIDO_ALL
-    ? '전국 노지·차박'
-    : state.spotSido + (state.spotSgg ? ' ' + state.spotSgg : '') + ' 노지·차박';
+  $('#listTitle').textContent = listTitle();
   $('#cntList').textContent = fmtN(list.length) + '곳';
   renderSpotCards();
   if(state.mapOpen && state.tab === 'spots') drawMap(true);
@@ -670,7 +759,7 @@ function renderSpotCards(){
         <button class="btn" data-act="copy" data-addr="${esc(s.addr)}">주소복사</button>
       </div>
     </article>`;
-  }).join('') : `<div class="empty">조건에 맞는 노지·차박지가 없습니다.<br>필터를 줄이거나 다른 시·도를 선택해 보세요.</div>`;
+  }).join('') : `<div class="empty">조건에 맞는 노지·차박지가 없습니다.<br>필터를 줄이거나 다른 지역을 선택해 보세요.</div>`;
   updateMore(list.length, spotLimit);
 }
 function spotWhere(s){
@@ -868,8 +957,8 @@ function setTab(tab){
     return;
   }
   renderSidoGrid();
-  renderSgg();
-  if(tab === 'parking'){ applyParking(true); if(state.sido === SIDO_ALL) kickAll(); }
+  renderChips();
+  if(tab === 'parking'){ applyParking(true); if(state.doKey === SIDO_ALL && !state.sido) kickAll(); }
   else applySpots(true);
   if(state.mapOpen){
     requestAnimationFrame(()=>{ try{ Lmap.invalidateSize(); }catch(e){} drawMap(true); });
@@ -878,31 +967,70 @@ function setTab(tab){
 }
 
 /* ── 선택 ─────────────────────────────────────────────── */
-async function selectSido(sido){
-  state.sido = sido; state.sgg = '';
-  markSido(); renderSgg();
-  applyParking(true);         // 이미 받아 둔 데이터면 즉시, 아니면 골격 화면
-  if(sido === SIDO_ALL){
+async function selectDo(id){
+  if(state.tab === 'spots'){
+    state.spotDoKey = id;
+    state.spotSido = id === SIDO_ALL ? '' : (DO_BY_ID[id].sidos.length === 1 ? DO_BY_ID[id].sidos[0] : '');
+    state.spotSgg = '';
+    markSido(); renderChips(); applySpots(true);
+    return;
+  }
+  state.doKey = id;
+  /* 단독 도(강원·충북·전북·제주)는 바로 시·군·구 칩이 뜨도록 그 시·도를 함께 고른다 */
+  state.sido = id === SIDO_ALL ? '' : (DO_BY_ID[id].sidos.length === 1 ? DO_BY_ID[id].sidos[0] : '');
+  state.sgg = '';
+  markSido(); renderChips(); applyParking(true);       // 이미 받아 둔 데이터면 즉시, 아니면 골격 화면
+  if(id === SIDO_ALL){
     kickAll(true);
     $('#loadState').textContent = state.loaded.size >= state.index.length ? '' : `불러오는 중 ${state.loaded.size}/${state.index.length}`;
     return;
   }
-  if(state.loaded.has(sido)){ $('#loadState').textContent = ''; applyParking(false); return; }
-  $('#loadState').textContent = sido + ' 불러오는 중…';
-  try{ await loadProvince(sido); }catch(e){ toast('데이터를 불러오지 못했습니다'); }
-  if(state.sido !== sido) return;          // 그 사이 다른 곳을 눌렀으면 무시
+  const need = DO_BY_ID[id].sidos.filter(s => !state.loaded.has(s));
+  if(!need.length){ $('#loadState').textContent = ''; applyParking(false); return; }
+  $('#loadState').textContent = '불러오는 중…';
+  await Promise.all(need.map(s => loadProvince(s).catch(() => {})));
+  if(state.tab !== 'parking' || state.doKey !== id) return;    // 그 사이 다른 곳을 눌렀으면 무시
   $('#loadState').textContent = '';
   applyParking(false);
 }
-function selectSpotSido(sido){
-  state.spotSido = sido; state.spotSgg = '';
-  markSido(); renderSgg();
-  applySpots(true);
+async function selectProvince(sido){
+  if(state.tab === 'spots'){
+    state.spotSido = sido; state.spotSgg = '';
+    renderChips(); applySpots(true);
+    return;
+  }
+  state.sido = sido; state.sgg = '';
+  renderChips(); applyParking(true);
+  if(!sido || state.loaded.has(sido)){ $('#loadState').textContent = ''; return; }
+  $('#loadState').textContent = sido + ' 불러오는 중…';
+  try{ await loadProvince(sido); }catch(e){ toast('데이터를 불러오지 못했습니다'); }
+  if(state.tab !== 'parking' || state.sido !== sido) return;
+  $('#loadState').textContent = '';
+  applyParking(false);
 }
-async function selectSgg(name, isSpot){
-  if(isSpot){ state.spotSgg = name; applySpots(true); }
+function selectSgg(name){
+  if(state.tab === 'spots'){ state.spotSgg = name; applySpots(true); }
   else { state.sgg = name; applyParking(true); }
-  renderSgg();
+  renderChips();
+}
+/* 내 주변: 그 시·도가 속한 도 버튼을 켜고, 그 시·도만 골라 거리순으로 연다 */
+async function jumpToSido(s){
+  const gid = DO_BY_SIDO[s];
+  if(!gid) return;
+  if(state.tab === 'spots'){
+    state.spotDoKey = gid; state.spotSido = s; state.spotSgg = '';
+    markSido(); renderChips(); applySpots(true);
+    return;
+  }
+  state.doKey = gid; state.sido = s; state.sgg = '';
+  markSido(); renderChips(); applyParking(true);
+  if(!state.loaded.has(s)){
+    $('#loadState').textContent = s + ' 불러오는 중…';
+    try{ await loadProvince(s); }catch(e){ toast('데이터를 불러오지 못했습니다'); }
+    if(state.doKey !== gid || state.sido !== s) return;
+    $('#loadState').textContent = '';
+  }
+  applyParking(false);
 }
 
 /* ── 이벤트 ───────────────────────────────────────────── */
@@ -910,15 +1038,16 @@ document.addEventListener('click', e => {
   const tabBtn = e.target.closest('.tab');
   if(tabBtn){ setTab(tabBtn.dataset.tab); return; }
 
-  const sidoBtn = e.target.closest('#sidoGrid .sido-btn');
-  if(sidoBtn){
-    if(state.tab === 'spots') selectSpotSido(sidoBtn.dataset.sido);
-    else selectSido(sidoBtn.dataset.sido);
-    return;
-  }
+  const doBtn = e.target.closest('#sidoGrid .sido-btn');
+  if(doBtn){ selectDo(doBtn.dataset.do); return; }
+
+  if(e.target.closest('#btnAll')){ selectDo(SIDO_ALL); return; }
+
+  const sidBtn = e.target.closest('#sidoChips .chip');
+  if(sidBtn){ selectProvince(sidBtn.dataset.sidoPick || ''); return; }
 
   const sggBtn = e.target.closest('#sggChips .chip');
-  if(sggBtn){ selectSgg(sggBtn.dataset.sgg || '', state.tab === 'spots'); return; }
+  if(sggBtn){ selectSgg(sggBtn.dataset.sgg || ''); return; }
 
   const chip = e.target.closest('#chipsParking .chip, #chipsSpots .chip, #chipsShop .chip');
   if(chip){
@@ -975,13 +1104,11 @@ $('#btnNear').addEventListener('click', () => {
     const { latitude:lat, longitude:lng } = pos.coords;
     state.near = {lat, lng};
     const s = nearestSido(lat, lng);
-    if(state.tab === 'spots'){
-      selectSpotSido(s);
-    }else{
+    if(state.tab !== 'spots'){
       state.sort = 'near';
       $('#sortBtn').textContent = '거리순 ▾';
-      await selectSido(s);
     }
+    await jumpToSido(s);
     if(state.mapOpen && Lmap) Lmap.setView([lat, lng], 12);
     toast('현재 위치 기준으로 정렬했습니다');
   }, () => toast('위치 권한이 필요합니다'));
@@ -1019,7 +1146,7 @@ window.addEventListener('resize', () => {
   fetch('data/spots.json').then(r => r.json()).then(spots => {
     state.spots = spots;
     $('#hSpot').textContent = fmtN(spots.length);
-    if(state.tab === 'spots'){ renderSidoGrid(); renderSgg(); applySpots(true); }
+    if(state.tab === 'spots'){ renderSidoGrid(); renderChips(); applySpots(true); }
   }).catch(()=>{});
   setTimeout(() => kickAll(), 120);
 })();
